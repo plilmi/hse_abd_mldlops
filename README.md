@@ -19,6 +19,17 @@ ACCESS_KEY = "..."
 
 В [01_read_data.ipynb](./01_read_data.ipynb) в разделе **Проверка: объект не найден** есть команда для скачивания файла, в репозитории данные не хранятся. 
 
+## Структура проекта
+
+### Jupyter Notebooks
+- **00_read_data.ipynb**: чтение данных из источника. Создание локальной копии.
+- **01_training.ipynb**: обучение модели регрессии.
+- **02_pipeline.ipynb**: пайплайн, сохранение модели локально. 
+
+### Сервисы
+- **04_docker_batch/** - обучение модели
+- **05_docker_api/** - FastAPI сервис
+
 ## Работа с окружением
 
 Для работы нужно создать виртуальное окружение и в нем установить зависимости из файла **requirements.txt**
@@ -46,7 +57,7 @@ jupyter lab
 | `S3_BUCKET` | `bucket` | Имя S3-бакета |
 | `S3_KEY` | `data/train.csv` | Путь к CSV-файлу внутри бакета |
 
-Команда для запуска обучения в Docker:
+Команда для запуска обучения в Docker и поднятия FastAPI сервиса:
 
 ```sh
 docker compose up
@@ -58,8 +69,21 @@ docker compose up
 sudo docker compose up
 ```
 
-## Jupyter notebooks
+Пример запроса для проверки работы сервиса
 
-- **00_read_data.ipynb**: чтение данных из источника. Создание локальной копии.
-- **01_training.ipynb**: обучение модели регрессии.
-- **02_pipeline.ipynb**: пайплайн, сохранение модели локально. 
+```sh
+curl -X POST http://127.0.0.1:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "latitude": 51.37786,
+    "longitude": -0.08678,
+    "accommodates": 2,
+    "bathrooms": 1.0,
+    "bedrooms": 1.0,
+    "beds": 1.0,
+    "minimum_nights": 1.0,
+    "neighbourhood_cleansed": "Croydon",
+    "property_type": "Private room in home",
+    "room_type": "Private room"
+  }'
+```
