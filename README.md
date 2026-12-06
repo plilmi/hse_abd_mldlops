@@ -35,6 +35,29 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
+Для запуска обучения в Docker нужно заполнить .env файл. Есть пример .env.example:
+
+| Переменная | Пример значения | Описание |
+|---|---|---|
+| `S3_KEY_ID` | `super_secret_key` | Идентификатор ключа доступа к S3 |
+| `S3_ACCESS_KEY` | `super_secret_key` | Секретный ключ доступа к S3 |
+| `S3_REGION` | `ru-central1` | Регион Object Storage |
+| `S3_ENDPOINT_URL` | `https://storage.yandexcloud.net` | URL эндпоинта Object Storage |
+| `S3_BUCKET` | `bucket` | Имя S3-бакета |
+| `S3_KEY` | `data/train.csv` | Путь к CSV-файлу внутри бакета |
+
+Команда для запуска обучения в Docker:
+
+```sh
+docker compose up
+```
+
+При необходимости используйте sudo:
+
+```sh
+sudo docker compose up
+```
+
 ## Jupyter notebooks
 
 - **00_read_data.ipynb**: чтение данных из источника. Создание локальной копии.
