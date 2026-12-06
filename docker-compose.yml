@@ -1,0 +1,11 @@
+name: hw_mldlops
+
+services:
+  train:
+    build: ./04_docker_batch
+    env_file: .env
+    volumes:
+      - model-data:/04_docker_batch/artifacts
+
+volumes:
+  model-data:
