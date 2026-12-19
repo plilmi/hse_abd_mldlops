@@ -4,3 +4,4 @@ jupyterlab==4.6.6
 pandas==3.1.2
 scikit-learn==1.9.1
 numpy==2.2.6
+mlflow==3.18.0
