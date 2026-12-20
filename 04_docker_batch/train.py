@@ -28,7 +28,8 @@ S3_KEY = os.environ["S3_KEY"]
 CATEGORY_COLUMNS = ["neighbourhood_cleansed", "property_type", "room_type"]
 DROP_COLUMNS = ["listing_id", "snapshot_date", "price"]
 
-OUTPUT_DIR = Path("/04_docker_batch/artifacts")
+# OUTPUT_DIR = Path("/04_docker_batch/artifacts")
+OUTPUT_DIR = Path(__file__).resolve().parent / "artifacts"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 def read_s3_csv():
