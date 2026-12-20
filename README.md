@@ -34,10 +34,18 @@ ACCESS_KEY = "..."
 - **00_read_data.ipynb**: чтение данных из источника. Создание локальной копии.
 - **01_training.ipynb**: обучение модели регрессии.
 - **02_pipeline.ipynb**: пайплайн, сохранение модели локально. 
+- **03_mlflow.ipynb**: подключение MLflow. 
 
 ### Сервисы
 - **04_docker_batch/** - обучение модели
 - **05_docker_api/** - FastAPI сервис
+- **streamlit_app.py** - Streamlit приложение
+
+### Тесты
+- **test_data.py** - тест чтения/подготовки данных 
+- **test_pipeline.py** - тест преобразований и количества предсказаний Pipeline
+- **test_model_serialization.py** - тест сохранения/загрузки Pipeline с совпадением предсказаний
+- **test_api.py** - тест POST /predict через FastAPI TestClient
 
 ## Работа с окружением
 
@@ -95,4 +103,11 @@ curl -X POST http://127.0.0.1:8000/predict \
     "property_type": "Private room in home",
     "room_type": "Private room"
   }'
+
+```
+
+Для запуска Streamlit приложения
+
+```sh
+streamlit run streamlit_app.py
 ```
